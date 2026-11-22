@@ -104,29 +104,11 @@ const businessItems: MenuItem[] = [
 ];
 
 const preferenceItems: MenuItem[] = [
-  // {
-  //   label: "Notifications",
-  //   description: "Manage your notifications",
-  //   icon: Bell,
-  //   href: "/dashboard/notifications",
-  // },
-  // {
-  //   label: "Order History",
-  //   description: "View your purchases and orders",
-  //   icon: ShoppingBag,
-  //   href: "/dashboard/orders",
-  // },
-  // {
-  //   label: "Login History",
-  //   description: "Review your account activity",
-  //   icon: Smartphone,
-  //   href: "/dashboard/login-history",
-  // },
   {
     label: "Help & Support",
     description: "Get assistance with your account",
     icon: Headset,
-    href: "/contact",
+    href: "/dashboard/support",
   },
   {
     label: "Terms & Policies",

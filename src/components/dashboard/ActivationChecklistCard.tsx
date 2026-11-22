@@ -52,7 +52,7 @@ export function ActivationChecklistCard({
         ? `${activation.criteria.emailVerified.email} verified`
         : "Verify your email via OTP",
       passed: activation.criteria.emailVerified.passed,
-      href: "/dashboard/profile/personal",
+      href: "/dashboard/verify-email",
       cta: "Verify Email",
       icon: MailCheck,
     },
@@ -63,7 +63,7 @@ export function ActivationChecklistCard({
         ? `${activation.criteria.mobileVerified.mobile} verified`
         : "Verify your mobile number via OTP",
       passed: activation.criteria.mobileVerified.passed,
-      href: "/dashboard/profile/personal",
+      href: "/dashboard/verify-mobile",
       cta: "Verify Mobile",
       icon: Smartphone,
     },

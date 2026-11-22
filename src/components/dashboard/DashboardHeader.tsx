@@ -4,7 +4,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, Bell, User } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, Bell, ChevronRight, Sparkles, User } from "lucide-react";
 
 interface HeaderProps {
   member?: {
@@ -22,8 +23,8 @@ const pageTitles: Record<string, string> = {
   "/dashboard/profile/address": "Address Details",
   "/dashboard/profile/bank": "Bank Details",
   "/dashboard/profile/change-password": "Change Password",
-  "/dashboard/login-history": "Login History",
-  "/dashboard/notifications": "Notifications",
+  "/dashboard/team": "My Team",
+  "/dashboard/shop": "Ayurvedic Store",
   "/dashboard/orders": "My Orders",
   "/dashboard/wallet": "Amaze Wallet",
   "/dashboard/network": "My Network",
@@ -31,103 +32,164 @@ const pageTitles: Record<string, string> = {
   "/dashboard/rewards": "Rewards & Achievements",
   "/dashboard/activation": "Activation Details",
   "/dashboard/kyc": "KYC Verification",
+  "/dashboard/notifications": "Notifications",
+  "/dashboard/support": "Help & Support",
+  "/dashboard/settings": "Settings",
+  "/dashboard/login-history": "Login History",
 };
 
-function getPageTitle(pathname: string) {
-  if (pageTitles[pathname]) return pageTitles[pathname];
+function formatSlugTitle(segment: string): string {
+  return segment
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function getPageTitle(pathname: string): string {
+  const cleanPath = pathname.replace(/\/+$/, "") || "/dashboard";
+  if (pageTitles[cleanPath]) return pageTitles[cleanPath];
 
   const matchedRoute = Object.keys(pageTitles)
     .filter((route) => route !== "/dashboard")
     .sort((a, b) => b.length - a.length)
-    .find((route) => pathname.startsWith(`${route}/`));
+    .find((route) => cleanPath.startsWith(`${route}/`));
 
   if (matchedRoute) return pageTitles[matchedRoute];
 
-  return "Member Workspace";
+  const lastSegment = cleanPath.split("/").filter(Boolean).pop();
+  return lastSegment ? formatSlugTitle(lastSegment) : "Member Workspace";
 }
 
 export function DashboardHeader({ member, unreadCount = 0 }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
 
-  const pageTitle = getPageTitle(pathname);
-  const isDashboardHome = pathname === "/dashboard";
+  const cleanPath = pathname.replace(/\/+$/, "") || "/dashboard";
+  const pageTitle = getPageTitle(cleanPath);
+  const isDashboardHome = cleanPath === "/dashboard";
+
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/dashboard");
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-30 h-16 w-full border-b border-[#e8e8df] bg-white/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between">
-      {/* Left: Mobile navigation and page title */}
-      <div className="flex items-center gap-3 min-w-0 lg:hidden">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-3 border-b border-[#e5e2d5] bg-[#fcfbf7]/90 px-4 shadow-[0_4px_20px_rgba(28,51,36,0.03)] backdrop-blur-xl sm:px-6">
+      {/* Left: Back Button + Active Page Title (Mobile & Desktop) */}
+      <div className="flex min-w-0 items-center gap-3">
         {isDashboardHome ? (
-          <Link href="/dashboard" className="relative h-8 w-24 shrink-0">
-            <Image
-              src="/amaze-logo.png"
-              alt="Amaze"
-              fill
-              className="object-contain"
-              priority
-            />
-          </Link>
-        ) : (
           <>
-            <button
-              type="button"
-              onClick={() => router.back()}
-              aria-label="Go back"
-              className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl border border-[#e8e8df] text-[#1c3324] hover:bg-[#f5f7f2] transition-colors"
+            {/* Mobile Brand Logo on Dashboard Home */}
+            <Link
+              href="/dashboard"
+              className="relative h-8 w-24 shrink-0 lg:hidden"
             >
-              <ArrowLeft size={19} />
-            </button>
+              <Image
+                src="/amaze-logo.png"
+                alt="Amaze Ayurveda"
+                fill
+                sizes="96px"
+                className="object-contain"
+                priority
+              />
+            </Link>
 
-            <div className="min-w-0">
-              <h1 className="text-sm font-bold text-[#1c3324] truncate">
-                {pageTitle}
+            {/* Desktop Home Header */}
+            <div className="hidden min-w-0 flex-col lg:flex">
+              <h1
+                className="truncate text-lg font-bold tracking-tight text-[#1c3324]"
+                style={{ fontFamily: "Georgia, serif" }}
+              >
+                Dashboard Overview
               </h1>
             </div>
           </>
+        ) : (
+          <motion.div
+            key={cleanPath}
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -6 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.2 }}
+            className="flex min-w-0 items-center gap-3"
+          >
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label="Go back"
+              className="group flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#dce2d4] bg-white text-[#1c3324] shadow-2xs transition hover:border-[#1c3324] hover:bg-[#1c3324] hover:text-white active:scale-95"
+            >
+              <ArrowLeft
+                size={17}
+                className="transition-transform duration-150 group-hover:-translate-x-0.5"
+              />
+            </button>
+
+            <div className="min-w-0">
+              {/* Desktop Mini Breadcrumb */}
+              <div className="hidden items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#7a8678] sm:flex">
+                <Link
+                  href="/dashboard"
+                  className="transition-colors hover:text-[#1c3324]"
+                >
+                  Dashboard
+                </Link>
+                <ChevronRight size={11} className="text-[#b3bcb0]" />
+                <span className="truncate text-[#55784c]">{pageTitle}</span>
+              </div>
+
+              {/* Active Page Title (Mobile + Desktop) */}
+              <h1 className="truncate text-sm font-extrabold tracking-tight text-[#1c3324] sm:text-base">
+                {pageTitle}
+              </h1>
+            </div>
+          </motion.div>
         )}
       </div>
 
-      {/* Left: Desktop title */}
-      <div className="hidden lg:flex flex-col min-w-0">
-        <span className="text-xs font-semibold text-[#777f76]">
-          Amaze Member Workspace
-        </span>
-        <h1 className="text-base font-bold text-[#1c3324]">{pageTitle}</h1>
-      </div>
-
-      {/* Right: User actions */}
-      <div className="flex items-center gap-3 shrink-0">
+      {/* Right: Notifications & Member Profile Pill */}
+      <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
         <Link
           href="/dashboard/notifications"
-          className="relative p-2 rounded-xl text-[#202820] hover:bg-[#f8f7f1] transition-colors"
           aria-label="Notifications"
+          className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#e5e2d5] bg-white text-[#1c3324] transition hover:border-[#55784c] hover:bg-[#f4f7f0]"
         >
-          <Bell size={18} />
+          <Bell size={17} />
 
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#e8a020]" />
+            <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#e8a020] px-1 font-mono text-[9px] font-extrabold text-[#162a1e] shadow-2xs">
+              {unreadCount > 9 ? "9+" : unreadCount}
+            </span>
           )}
         </Link>
 
         {member && (
           <Link
             href="/dashboard/profile"
-            className="flex items-center gap-2 p-1 pl-2 rounded-full border border-[#e8e8df] hover:border-[#1c3324] transition-colors bg-[#fafbf8]"
+            className="flex items-center gap-2.5 rounded-full border border-[#e5e2d5] bg-white py-1 pl-3 pr-1 shadow-2xs transition hover:border-[#1c3324]"
           >
-            <span className="text-xs font-bold text-[#1c3324] hidden sm:inline max-w-[120px] truncate">
-              {member.name}
-            </span>
+            <div className="hidden text-right sm:block">
+              <p className="max-w-[130px] truncate text-xs font-bold leading-tight text-[#1c3324]">
+                {member.name}
+              </p>
+              <p className="font-mono text-[10px] font-semibold leading-tight text-[#6e7b6c]">
+                {member.userId}
+              </p>
+            </div>
 
-            <div className="relative h-7 w-7 rounded-full overflow-hidden bg-[#1c3324]/10 flex items-center justify-center">
+            <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1c3324]/10 ring-1 ring-[#1c3324]/15">
               {member.avatarUrl ? (
                 <Image
                   src={member.avatarUrl}
                   alt={member.name}
                   fill
+                  sizes="32px"
                   className="object-cover"
                 />
               ) : (
-                <User size={14} className="text-[#1c3324]" />
+                <User size={15} className="text-[#1c3324]" />
               )}
             </div>
           </Link>
