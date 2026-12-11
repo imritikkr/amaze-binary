@@ -343,10 +343,10 @@ export default function ProfilePage() {
 
         {/* Quick Actions */}
         <section>
-          <SectionHeading
+          {/* <SectionHeading
             title="Quick Access"
             description="Your account at a glance"
-          />
+          /> */}
 
           <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-4">
             <ServiceTile
