@@ -369,19 +369,7 @@ export default function WalletPage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 pb-24">
       {/* TOP PAGE HEADER */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8d6b2b]">
-            Financial Ledger
-          </span>
-          <h1
-            className="mt-0.5 text-2xl font-bold tracking-tight text-[#1c3324] sm:text-3xl"
-            style={{ fontFamily: "Georgia, serif" }}
-          >
-            My Wallet &amp; Earnings
-          </h1>
-        </div>
-
+      {/* <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => void loadWallet(false)}
@@ -396,7 +384,7 @@ export default function WalletPage() {
           />
           <span>{refreshing ? "Syncing..." : "Refresh"}</span>
         </button>
-      </div>
+      </div> */}
 
       {/* HERO BALANCE CARD + QUICK ACTIONS GRID */}
       <div className="grid gap-5 lg:grid-cols-12">

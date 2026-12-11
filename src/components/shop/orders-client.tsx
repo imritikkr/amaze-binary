@@ -126,10 +126,10 @@ export function OrdersClient({ orders }: Props) {
     .reduce((total, order) => total + order.totalAmount, 0);
 
   return (
-    <main className="min-h-screen bg-[#f5f7f2] px-4 py-6 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#f5f7f2] px-2 pt-0 pb-4 sm:px-4 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-7">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="hidden sm:block  flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#82927d]">
               Amaze Ayurveda
@@ -152,7 +152,7 @@ export function OrdersClient({ orders }: Props) {
         </div>
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="hidden sm:grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-[#e4e9df] bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
@@ -203,7 +203,7 @@ export function OrdersClient({ orders }: Props) {
         </div>
 
         {/* Total paid */}
-        <div className="rounded-2xl bg-[#1c3324] p-5 text-white shadow-sm sm:p-6">
+        <div className="hidden sm:block rounded-2xl bg-[#1c3324] p-5 text-white shadow-sm sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
             Total Successful Purchases
           </p>

@@ -142,7 +142,7 @@ export default function TeamOverviewPage() {
   return (
     <div className="space-y-6 pb-12 font-sora">
       {/* ── App-Style Responsive Header ── */}
-      <header className="sticky top-0 z-20 flex h-14 w-full items-center justify-between border-b border-[#e8e8df]/90 bg-[#f8f7f1]/90 px-2 backdrop-blur-md sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:p-0">
+      {/* <header className="hidden sm:flex sticky top-0 z-20  h-14 w-full items-center justify-between border-b border-[#e8e8df]/90 bg-[#f8f7f1]/90 px-2 backdrop-blur-md sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:p-0">
         <div className="flex items-center gap-2.5">
           <Link
             href="/dashboard"
@@ -172,7 +172,7 @@ export default function TeamOverviewPage() {
           />
           <span className="hidden sm:inline">Refresh</span>
         </button>
-      </header>
+      </header> */}
 
       {/* ── Referral Link Generator Cards ── */}
       <section className="rounded-3xl border border-[#e8e8df] bg-white p-5 shadow-xs">
@@ -494,7 +494,7 @@ export default function TeamOverviewPage() {
                     </td>
                     <td className="py-2.5 px-2">
                       <span className="rounded-full bg-[#fdf6e7] px-2 py-0.5 text-[9px] font-bold text-[#c8860a]">
-                        {m.accountStatus}
+                        {m.activationStatus}
                       </span>
                     </td>
                     <td className="py-2.5 px-2 text-[#7d887b]">
