@@ -74,7 +74,7 @@ export function ActivationChecklistCard({
         ? "Identity & address KYC approved"
         : `Current status: ${activation.criteria.kycCompleted.status.replaceAll("_", " ")}`,
       passed: activation.criteria.kycCompleted.passed,
-      href: "/dashboard/profile/kyc",
+      href: "/dashboard/kyc",
       cta: "Submit KYC",
       icon: FileCheck2,
     },
